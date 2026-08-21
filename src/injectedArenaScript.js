@@ -183,16 +183,9 @@ function injectNavButtons() {
   ipcRenderer.invoke("tabGetFullScreenStateSelf").then(applyFullScreenState);
 }
 
-/** @type {boolean | null} */
-let lastReportedDialogOpen = null;
-
 function updateDialogOpenState() {
   const hasDialog = !!document.querySelector('div[role="dialog"]');
   document.documentElement.classList.toggle("arena-dialog-open", hasDialog);
-
-  if (hasDialog !== lastReportedDialogOpen) {
-    lastReportedDialogOpen = hasDialog;
-  }
 }
 
 function observeDialogState() {
@@ -213,9 +206,8 @@ function isArenaUrl(url) {
   }
 }
 
-// open non-are.na links in a new tab (routed to the system browser by
-// setWindowOpenHandler in index.js) instead of navigating this window away.
-// this is needed for edge cases such as links in comments
+// Open non-are.na links in a new desktop window instead of navigating this
+// window away. This is needed for edge cases such as links in comments.
 function tagExternalLinks() {
   for (const a of document.querySelectorAll("a[href]")) {
     const anchor = /** @type {HTMLAnchorElement} */ (a);
