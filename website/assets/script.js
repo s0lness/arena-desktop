@@ -1,5 +1,6 @@
 document.querySelectorAll(".video-preview").forEach((wrapper) => {
   const video = wrapper.querySelector("video");
+  if (!(video instanceof HTMLVideoElement)) return;
 
   wrapper.addEventListener("click", () => {
     if (video.paused) {
